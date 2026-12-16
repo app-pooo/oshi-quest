@@ -1,0 +1,992 @@
+
+@charset "UTF-8";
+
+/* ========================================
+   OSHI QUEST
+   Retro RPG Style
+   Created by app-pooo
+======================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #08090e;
+  --window-bg: #080b14;
+  --white: #f5f5f5;
+  --gold: #f5d478;
+  --gold-dark: #a67c2e;
+  --muted: #a4adbf;
+  --border: #eeeeee;
+  --danger: #ff9292;
+  --green: #98df91;
+
+  --font-main: "DotGothic16", monospace;
+  --font-pixel: "Press Start 2P", monospace;
+}
+
+/* 基本設定 */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #1c263e 0%,
+      transparent 600px
+    ),
+    var(--bg);
+  color: var(--white);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: .04em;
+  -webkit-text-size-adjust: 100%;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,.015) 4px
+  );
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input {
+  outline-offset: 5px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--gold);
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.game-container {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: 30px 22px 40px;
+}
+
+/* ========================================
+   タイトル画面
+======================================== */
+
+.game-header {
+  position: relative;
+  text-align: center;
+  padding: 26px 0 36px;
+}
+
+.presents {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 26px;
+}
+
+.sword-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 0 12px #e9c65c33);
+  animation: sword-float 3s ease-in-out infinite;
+}
+
+.sword-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes sword-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.game-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(22px, 5.3vw, 42px);
+  line-height: 1.7;
+  letter-spacing: -1px;
+  color: var(--gold);
+  text-shadow:
+    2px 2px 0 #806026,
+    4px 4px 0 #3c2b13,
+    0 0 25px #c9a34a33;
+}
+
+.game-subtitle {
+  position: relative;
+  display: inline-block;
+  margin: 20px 0 24px;
+  padding: 12px 0;
+  color: var(--gold);
+  font-size: 17px;
+  letter-spacing: .12em;
+  border-top: 1px solid var(--gold-dark);
+  border-bottom: 1px solid var(--gold-dark);
+}
+
+.sound-toggle {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 14px;
+  border: 1px solid #666e80;
+  background: #080b14;
+  color: var(--muted);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  box-shadow: 3px 3px 0 #242936;
+}
+
+.sound-toggle[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ========================================
+   RPGウィンドウ
+======================================== */
+
+.rpg-window {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 25px 22px;
+  background: var(--window-bg);
+  border: 4px double var(--border);
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 3px #08090e,
+    5px 5px 0 3px #00000080;
+}
+
+.window-title {
+  margin: 0 0 20px;
+  padding: 0 0 12px;
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--gold);
+  border-bottom: 1px solid #404858;
+}
+
+.window-title::before {
+  content: "◆";
+  margin-right: 10px;
+  font-size: 13px;
+}
+
+.opening-window {
+  padding-bottom: 35px;
+}
+
+.opening-title {
+  color: var(--gold);
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+#opening-message,
+#result-dialogue {
+  white-space: pre-line;
+  line-height: 2;
+}
+
+.message-arrow {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  color: var(--white);
+  font-size: 14px;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   コマンド
+======================================== */
+
+.command-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.command-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--white);
+  font-size: 16px;
+  transition: background .15s;
+}
+
+.command-button:hover {
+  background: #1b2337;
+}
+
+.command-button.active {
+  color: var(--gold);
+  background: #182238;
+  border-color: #6e7d9b;
+}
+
+.cursor {
+  display: inline-block;
+  width: 16px;
+  flex-shrink: 0;
+  opacity: 0;
+  font-size: 13px;
+}
+
+.command-button.active .cursor {
+  opacity: 1;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ========================================
+   入力フォーム
+======================================== */
+
+.mode-description,
+.section-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.input-group {
+  margin-bottom: 23px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--white);
+  font-size: 15px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input-row > span,
+.quantity-control > span {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid #7c879a;
+  border-radius: 0;
+  background: #020307;
+  color: var(--gold);
+  font-size: 24px;
+  line-height: 1.5;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 2px #f5d47822;
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input::placeholder {
+  color: #657084;
+}
+
+.input-note {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-control input {
+  text-align: center;
+}
+
+.step-button {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 52px;
+  border: 2px solid #a9b1bf;
+  background: #171e2e;
+  color: var(--white);
+  font-size: 22px;
+}
+
+.step-button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.step-button:active {
+  transform: translateY(2px);
+}
+
+.budget-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.budget-presets button {
+  min-height: 42px;
+  padding: 8px 4px;
+  border: 1px solid #778298;
+  background: #101724;
+  color: var(--white);
+  font-size: 13px;
+}
+
+.budget-presets button:hover,
+.budget-presets button.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #2c2619;
+}
+
+.form-error {
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* ========================================
+   メインボタン
+======================================== */
+
+.quest-button {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 18px;
+  margin-top: 30px;
+  background: linear-gradient(
+    #ffe8a3,
+    #dbad4d
+  );
+  border: 4px double #5e421c;
+  border-radius: 3px;
+  color: #211609;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 5px 0 #735021;
+  transition:
+    transform .1s,
+    box-shadow .1s;
+}
+
+.quest-button:hover {
+  background: #ffe6a0;
+}
+
+.quest-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #735021;
+}
+
+/* ========================================
+   計算結果・宝箱
+======================================== */
+
+.result-window {
+  scroll-margin-top: 20px;
+}
+
+.treasure-chest {
+  position: relative;
+  width: 100px;
+  margin: 35px auto 25px;
+  filter: drop-shadow(0 0 15px #eac66b33);
+  animation: treasure-float 2.5s ease-in-out infinite;
+}
+
+.treasure-chest svg {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.treasure-chest::before,
+.treasure-chest::after {
+  content: "✦";
+  position: absolute;
+  color: var(--gold);
+  font-size: 25px;
+  animation: sparkle 1.6s steps(3) infinite;
+}
+
+.treasure-chest::before {
+  top: 0;
+  left: -35px;
+}
+
+.treasure-chest::after {
+  bottom: 15px;
+  right: -35px;
+  animation-delay: .8s;
+}
+
+@keyframes treasure-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.result-label {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.result-probability {
+  color: var(--gold);
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: clamp(20px, 7vw, 40px);
+  line-height: 1.8;
+  letter-spacing: -1px;
+  margin: 20px 0;
+  text-shadow: 2px 3px 0 #765721;
+  overflow-wrap: anywhere;
+}
+
+.probability-meter {
+  height: 23px;
+  padding: 3px;
+  margin: 25px 0;
+  border: 2px solid var(--gold);
+  background: #020307;
+}
+
+#probability-bar {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #f5d478 0px,
+    #f5d478 8px,
+    #c49b43 8px,
+    #c49b43 10px
+  );
+  transition: width .7s ease-out;
+}
+
+.result-stats {
+  margin-top: 25px;
+  border-top: 1px solid #434b5d;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed #454d5e;
+}
+
+.stat-row span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.stat-row strong {
+  color: var(--white);
+  font-size: 19px;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.stat-row.danger strong {
+  color: var(--danger);
+  font-size: 22px;
+}
+
+.dialogue-window {
+  padding: 25px 22px 18px;
+  font-size: 16px;
+}
+
+#result-dialogue {
+  margin: 0;
+}
+
+/* ========================================
+   購入個数別シミュレーション
+======================================== */
+
+#simulation-list {
+  display: grid;
+  gap: 16px;
+}
+
+.simulation-row {
+  padding: 12px 0;
+  border-bottom: 1px dashed #424a5a;
+}
+
+.simulation-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.simulation-info strong {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.simulation-row.current {
+  padding: 12px;
+  border: 1px solid var(--gold-dark);
+  background: #242015;
+}
+
+.simulation-track {
+  height: 12px;
+  border: 1px solid #697384;
+  background: #020307;
+  padding: 2px;
+}
+
+.simulation-fill {
+  height: 100%;
+  background: var(--gold);
+}
+
+.simulation-cost {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ========================================
+   目標確率・必要資金
+======================================== */
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.quest-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.quest-table th {
+  padding: 12px 8px;
+  color: var(--muted);
+  border-bottom: 2px solid #798296;
+  font-size: 13px;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.quest-table td {
+  padding: 15px 8px;
+  border-bottom: 1px dashed #414958;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.quest-table th:first-child,
+.quest-table td:first-child {
+  text-align: left;
+}
+
+.quest-table td:first-child {
+  color: var(--gold);
+}
+
+.quest-table td:last-child {
+  color: var(--white);
+}
+
+/* ========================================
+   商人の店
+======================================== */
+
+.secondary-button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px;
+  background: #151d2d;
+  border: 2px solid #a6afbf;
+  color: var(--white);
+  font-size: 16px;
+}
+
+.secondary-button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+#compare-result {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #677185;
+  background: #03050a;
+  font-size: 15px;
+}
+
+#compare-result strong {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.compare-row {
+  padding: 12px 0;
+  border-bottom: 1px dashed #424957;
+}
+
+.compare-message {
+  color: var(--gold);
+  margin-top: 18px;
+}
+
+/* ========================================
+   冒険の書・シェア
+======================================== */
+
+.share-buttons {
+  display: grid;
+  gap: 12px;
+}
+
+.share-buttons button {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px;
+  text-align: left;
+  border: 2px solid #8994a8;
+  color: var(--white);
+  background: #101725;
+  font-size: 15px;
+}
+
+.share-buttons button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #242015;
+}
+
+#share-status {
+  color: var(--green);
+  font-size: 13px;
+  margin: 15px 0 0;
+}
+
+#share-status:empty {
+  display: none;
+}
+
+/* ========================================
+   注意事項
+======================================== */
+
+.notice-window {
+  background: #080b10;
+}
+
+.notice-window ul {
+  padding-left: 20px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.notice-window li {
+  margin-bottom: 8px;
+}
+
+.final-message {
+  color: var(--gold);
+  margin: 22px 0 0;
+  font-size: 15px;
+}
+
+/* ========================================
+   フッター
+======================================== */
+
+.game-footer {
+  padding: 35px 0 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.footer-title {
+  color: var(--gold);
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.game-footer a {
+  text-decoration: none;
+  border-bottom: 1px dotted var(--gold);
+}
+
+.copyright {
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+noscript {
+  display: block;
+  text-align: center;
+  padding: 20px;
+  color: var(--danger);
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+  .game-container {
+    padding: 18px 15px 30px;
+  }
+
+  .game-header {
+    padding: 22px 0 28px;
+  }
+
+  .presents {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .sword-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .game-subtitle {
+    font-size: 14px;
+  }
+
+  .rpg-window {
+    padding: 20px 16px;
+    margin-bottom: 23px;
+  }
+
+  .window-title {
+    font-size: 18px;
+  }
+
+  .opening-title {
+    font-size: 18px;
+  }
+
+  .command-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .command-button {
+    min-height: 46px;
+    padding: 10px;
+  }
+
+  .input-row {
+    gap: 10px;
+  }
+
+  input[type="number"] {
+    font-size: 22px;
+  }
+
+  .quantity-control {
+    gap: 6px;
+  }
+
+  .step-button {
+    flex-basis: 42px;
+    width: 42px;
+  }
+
+  .quest-button {
+    font-size: 17px;
+  }
+
+  .stat-row span {
+    font-size: 13px;
+  }
+
+  .stat-row strong {
+    font-size: 17px;
+  }
+
+  .quest-table {
+    font-size: 13px;
+  }
+
+  .quest-table th {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+
+  .quest-table td {
+    padding: 12px 4px;
+  }
+
+  .result-probability {
+    margin: 18px 0;
+  }
+
+  .dialogue-window {
+    font-size: 15px;
+  }
+
+}
+
+/* アニメーションを減らす端末設定に対応 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .message-arrow,
+  .command-button.active .cursor {
+    opacity: 1;
+  }
+
+}
