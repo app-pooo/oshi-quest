@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>OSHI QUEST | 勇者よ、所持金を見よ。</title>
+
+  <meta name="description" content="勇者よ、所持金を見よ。推しが出る確率、コンプ確率、ダブり確率を計算できるレトロRPG風のランダムグッズ確率計算ツール。">
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OSHI QUEST">
+  <meta property="og:description" content="勇者よ、所持金を見よ。〜 ランダムグッズの試練 〜">
+  <meta property="og:url" content="https://app-pooo.github.io/oshi-quest/">
+  <meta property="og:site_name" content="OSHI QUEST">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OSHI QUEST">
+  <meta name="twitter:description" content="勇者よ、所持金を見よ。">
+
+  <meta name="theme-color" content="#080808">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="game-container">
+
+    <!-- タイトル画面 -->
+    <header class="game-header">
+
+      <p class="presents">APP-POOO PRESENTS</p>
+
+      <div class="sword-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="#b8c6d9"
+            d="M26 2H30V6H28V10H24V14H20V18H16V22H12V18H16V14H20V10H24V6H26Z"/>
+          <path fill="#ffffff"
+            d="M26 2H28V6H26V10H22V14H18V18H16V16H20V12H24V8H26Z"/>
+          <path fill="#e8bc54"
+            d="M6 14H10V18H14V22H18V26H14V22H10V18H6Z"/>
+          <path fill="#98612b"
+            d="M8 22H12V26H8V30H2V26H6V24H8Z"/>
+          <path fill="#f6d676"
+            d="M2 26H6V30H2Z"/>
+        </svg>
+      </div>
+
+      <h1 class="game-title">OSHI QUEST</h1>
+
+      <p class="game-subtitle">
+        〜 ランダムグッズの試練 〜
+      </p>
+
+      <button id="sound-toggle"
+        class="sound-toggle"
+        type="button"
+        aria-pressed="false">
+        SOUND : OFF
+      </button>
+
+    </header>
+
+    <main>
+
+      <!-- オープニングメッセージ -->
+      <section class="rpg-window opening-window">
+
+        <p class="opening-title">
+          ＊ 勇者よ、所持金を見よ。
+        </p>
+
+        <p id="opening-message">
+          推しが出るかどうかは　運次第。<br>
+          だが　その確率を知ることは<br>
+          できるのじゃ。
+        </p>
+
+        <span class="message-arrow" aria-hidden="true">▼</span>
+
+      </section>
+
+      <!-- コマンド選択 -->
+      <section class="rpg-window command-window">
+
+        <h2 class="window-title">コマンド</h2>
+
+        <div class="command-list">
+
+          <button type="button"
+            class="command-button active"
+            data-mode="oshi"
+            aria-pressed="true">
+            <span class="cursor" aria-hidden="true">▶</span>
+            推しを探す
+          </button>
+
+          <button type="button"
+            class="command-button"
+            data-mode="complete"
+            aria-pressed="false">
+            <span class="cursor" aria-hidden="true">▶</span>
+            全種を集める
+          </button>
+
+          <button type="button"
+            class="command-button"
+            data-mode="duplicate"
+            aria-pressed="false">
+            <span class="cursor" aria-hidden="true">▶</span>
+            ダブりを知る
+          </button>
+
+          <button type="button"
+            class="command-button"
+            data-mode="budget"
+            aria-pressed="false">
+            <span class="cursor" aria-hidden="true">▶</span>
+            所持金で挑む
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- 入力フォーム -->
+      <section class="rpg-window settings-window">
+
+        <h2 class="window-title">冒険の準備</h2>
+
+        <p id="mode-description" class="mode-description">
+          欲しいグッズが1個以上出る確率を調べるぞ。
+        </p>
+
+        <form id="quest-form">
+
+          <div class="input-group">
+
+            <label for="total-types">
+              グッズの全種類数
+            </label>
+
+            <div class="input-row">
+              <input
+                type="number"
+                id="total-types"
+                min="1"
+                max="500"
+                step="1"
+                value="7"
+                inputmode="numeric"
+                required>
+              <span>種類</span>
+            </div>
+
+          </div>
+
+          <div class="input-group" id="target-group">
+
+            <label for="target-types">
+              欲しいグッズの種類数
+            </label>
+
+            <div class="input-row">
+              <input
+                type="number"
+                id="target-types"
+                min="1"
+                max="7"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                required>
+              <span>種類</span>
+            </div>
+
+            <small class="input-note">
+              欲しい種類のうち、どれか1つが出れば成功。
+            </small>
+
+          </div>
+
+          <div class="input-group">
+
+            <label for="unit-price">
+              グッズ1個あたりの価格
+            </label>
+
+            <div class="input-row">
+              <input
+                type="number"
+                id="unit-price"
+                min="1"
+                max="100000000"
+                step="1"
+                value="2000"
+                inputmode="numeric"
+                required>
+              <span>円</span>
+            </div>
+
+          </div>
+
+          <!-- 購入個数モード -->
+          <div class="input-group" id="quantity-group">
+
+            <label for="quantity">
+              購入するグッズの個数
+            </label>
+
+            <div class="quantity-control">
+
+              <button type="button"
+                id="quantity-minus"
+                class="step-button"
+                aria-label="購入個数を減らす">
+                −
+              </button>
+
+              <input
+                type="number"
+                id="quantity"
+                min="1"
+                max="10000"
+                step="1"
+                value="5"
+                inputmode="numeric"
+                required>
+
+              <button type="button"
+                id="quantity-plus"
+                class="step-button"
+                aria-label="購入個数を増やす">
+                ＋
+              </button>
+
+              <span>個</span>
+
+            </div>
+
+          </div>
+
+          <!-- 予算モード -->
+          <div class="input-group" id="budget-group" hidden>
+
+            <label for="budget">
+              所持金（今回の予算）
+            </label>
+
+            <div class="input-row">
+
+              <input
+                type="number"
+                id="budget"
+                min="0"
+                max="100000000"
+                step="1"
+                value="10000"
+                inputmode="numeric"
+                disabled>
+
+              <span>円</span>
+
+            </div>
+
+            <div class="budget-presets">
+
+              <button type="button" data-budget="3000">
+                3,000円
+              </button>
+
+              <button type="button" data-budget="5000">
+                5,000円
+              </button>
+
+              <button type="button" data-budget="10000">
+                10,000円
+              </button>
+
+              <button type="button" data-budget="20000">
+                20,000円
+              </button>
+
+              <button type="button" data-budget="30000">
+                30,000円
+              </button>
+
+            </div>
+
+          </div>
+
+          <p id="form-error"
+            class="form-error"
+            role="alert"
+            hidden>
+          </p>
+
+          <button type="submit" class="quest-button">
+            ▶ 確率を調べる
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- 計算結果 -->
+      <section class="rpg-window result-window"
+        id="result-section"
+        aria-live="polite"
+        hidden>
+
+        <h2 class="window-title">冒険の結果</h2>
+
+        <!-- オリジナルドット絵の宝箱 -->
+        <div class="treasure-chest" aria-hidden="true">
+
+          <svg viewBox="0 0 24 24" shape-rendering="crispEdges">
+
+            <path fill="#392710"
+              d="M4 3H20V5H22V10H24V22H0V10H2V5H4Z"/>
+
+            <path fill="#b87a32"
+              d="M5 4H19V6H21V10H3V6H5Z"/>
+
+            <path fill="#e6b760"
+              d="M5 4H19V6H5Z"/>
+
+            <path fill="#935022"
+              d="M2 12H22V20H2Z"/>
+
+            <path fill="#d49b3c"
+              d="M1 10H23V12H1ZM1 20H23V22H1Z"/>
+
+            <path fill="#f1cd69"
+              d="M5 12H7V20H5ZM17 12H19V20H17Z"/>
+
+            <path fill="#ffe69a"
+              d="M10 9H14V15H10Z"/>
+
+            <path fill="#453119"
+              d="M11 11H13V14H11Z"/>
+
+          </svg>
+
+        </div>
+
+        <p id="result-label" class="result-label">
+          推しを手に入れる確率
+        </p>
+
+        <div id="result-probability"
+          class="result-probability">
+          --%
+        </div>
+
+        <div class="probability-meter"
+          id="probability-meter"
+          role="progressbar"
+          aria-label="計算された確率"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0">
+
+          <div id="probability-bar"></div>
+
+        </div>
+
+        <div class="result-stats">
+
+          <div class="stat-row">
+            <span>購入個数</span>
+            <strong id="result-quantity">-- 個</strong>
+          </div>
+
+          <div class="stat-row">
+            <span>消費する所持金</span>
+            <strong id="result-cost">-- 円</strong>
+          </div>
+
+          <div class="stat-row" id="remaining-row" hidden>
+            <span>残りの所持金</span>
+            <strong id="result-remaining">-- 円</strong>
+          </div>
+
+          <div class="stat-row danger">
+
+            <span id="failure-label">
+              1個も出ない確率
+            </span>
+
+            <strong id="failure-probability">
+              --%
+            </strong>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- RPG風の結果メッセージ -->
+      <section class="rpg-window dialogue-window"
+        id="dialogue-section"
+        hidden>
+
+        <p id="result-dialogue"></p>
+
+        <span class="message-arrow" aria-hidden="true">▼</span>
+
+      </section>
+
+      <!-- 購入個数別シミュレーション -->
+      <section class="rpg-window"
+        id="simulation-section"
+        hidden>
+
+        <h2 class="window-title">冒険の道しるべ</h2>
+
+        <p class="section-description">
+          購入個数ごとの確率と消費金額
+        </p>
+
+        <div id="simulation-list"></div>
+
+      </section>
+
+      <!-- 確率から必要金額を逆算 -->
+      <section class="rpg-window"
+        id="goal-section"
+        hidden>
+
+        <h2 class="window-title">冒険に必要な資金</h2>
+
+        <p class="section-description">
+          目標の確率に到達するための購入個数と金額。
+        </p>
+
+        <div class="table-scroll">
+
+          <table class="quest-table">
+
+            <thead>
+              <tr>
+                <th scope="col">確率</th>
+                <th scope="col">必要個数</th>
+                <th scope="col">必要金額</th>
+              </tr>
+            </thead>
+
+            <tbody id="goal-table"></tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- コンプセット比較 -->
+      <section class="rpg-window"
+        id="compare-section"
+        hidden>
+
+        <h2 class="window-title">商人の店</h2>
+
+        <p class="section-description">
+          コンプセットとランダム購入を比較するぞ。
+        </p>
+
+        <div class="input-group">
+
+          <label for="set-price">
+            コンプセットの販売価格
+          </label>
+
+          <div class="input-row">
+
+            <input
+              type="number"
+              id="set-price"
+              min="1"
+              max="100000000"
+              step="1"
+              inputmode="numeric"
+              placeholder="14000">
+
+            <span>円</span>
+
+          </div>
+
+        </div>
+
+        <button type="button"
+          id="compare-button"
+          class="secondary-button">
+          ▶ 金額を比較する
+        </button>
+
+        <div id="compare-result"
+          aria-live="polite"
+          hidden>
+        </div>
+
+      </section>
+
+      <!-- 結果の共有 -->
+      <section class="rpg-window"
+        id="share-section"
+        hidden>
+
+        <h2 class="window-title">冒険の書</h2>
+
+        <p class="section-description">
+          冒険の記録を　残しておくか？
+        </p>
+
+        <div class="share-buttons">
+
+          <button type="button" id="copy-result">
+            ▶ 結果をコピーする
+          </button>
+
+          <button type="button" id="save-image">
+            ▶ 画像として保存する
+          </button>
+
+          <button type="button" id="share-x">
+            ▶ Xで共有する
+          </button>
+
+        </div>
+
+        <p id="share-status" role="status"></p>
+
+      </section>
+
+      <!-- 計算条件 -->
+      <section class="rpg-window notice-window">
+
+        <h2 class="window-title">冒険の心得</h2>
+
+        <ul>
+          <li>すべてのグッズの封入率が均等であることを前提としています。</li>
+          <li>購入ごとに独立して抽選される場合の理論値です。</li>
+          <li>BOX販売や封入保証、在庫状況による確率の変動は考慮していません。</li>
+          <li>送料・手数料などは計算に含まれません。</li>
+          <li>実際の購入結果を保証するものではありません。</li>
+        </ul>
+
+        <p class="final-message">
+          ＊ 無理のない冒険を　心がけるのじゃぞ。
+        </p>
+
+      </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="game-footer">
+
+      <p class="footer-title">OSHI QUEST</p>
+
+      <p>勇者よ、所持金を見よ。</p>
+
+      <p>
+        非公式ファンメイドツール<br>
+        Unofficial Fan-made Project
+      </p>
+
+      <p>
+        Created by
+        <a href="https://github.com/app-pooo"
+          target="_blank"
+          rel="noopener noreferrer">
+          app-pooo
+        </a>
+      </p>
+
+      <p class="copyright">
+        © 2026 app-pooo
+      </p>
+
+    </footer>
+
+  </div>
+
+  <noscript>
+    このツールを利用するにはJavaScriptを有効にしてください。
+  </noscript>
+
+</body>
+</html>
